@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    PRODUCTS
+{% endblock title %}
+
+{% block extra_css %}
+<style>
+ 
+.card {
+    height: 400px;
+    width: 280px;
+    border: 2px #FED7AA;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background-color:#D9E2EC;
+ box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+ transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    border: 1px solid #E5E7EB;
+}
+
+.card:hover {
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.18);
+    transform: translateY(-8px);
+    border-color: #2563EB;
+}
+
+.card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(circle,rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+}
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Image container */
+.img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Product information */
+.title-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    justify-content: space-around;
+    padding: 10px;
+}
+
+.title-info h2 {
+    font-size: 22px;
+    text-align: center;
+    margin: 5px 0;
+}
+
+.title-info p {
+    margin: 5px 0;
+}
+
+/* Price and details */
+.extra-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: auto;
+}
+    
+.extra-info a {
+    color: blue;
+    text-decoration: none;
+}
+
+.extra-info a:hover {
+    text-decoration: underline;
+}
+
+
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="card-container">
+    <h1>Products</h1>
+    <div class="card-grid">
+        {% for product in products %}
+            <div class="card">
+                <div class="img">
+                    <img src={{product.image}} alt="">
+                </div>
+
+                <div class="title-info">
+                    <h2>{{ product.name }}</h2>
+                    <p>{{ product.category }}</p>
+                    <p>{{ product.brand }}</p>
+                 <div class="extra-info">
+                    <p>₹ {{ product.price }}</p>
+                    <a href="">View Details</a>
+                </div>
+                </div>
+
+               
+            </div>
+        {% endfor%}
+    </div>
+</div>
+
+
+{% endblock content %}
