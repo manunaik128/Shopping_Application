@@ -22,3 +22,14 @@ def about_view(request):
 
 def contact_view(request):
     return render(request,'contact.html')
+
+def details_view(request,product_id):
+    context={}
+    
+    for product in PRODUCTS:
+        if product['id']==product_id:
+            context['product']=product
+            break
+    else:
+        context['error']='404 | BOOK NOT FOUND'
+    return render(request,'details.html',context)

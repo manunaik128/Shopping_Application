@@ -1,0 +1,137 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if error %}
+        NOT FOUND
+    {% else %}
+        {{ product.name|upper }}
+    {% endif %}
+{% endblock title %}
+
+{% block extra_css %}
+<style>
+    .product-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-image {
+        flex: 1;
+        text-align: center;
+    }
+
+    .product-image img {
+        width: 100%;
+        max-width: 350px;
+        height: 350px;
+        object-fit: contain;
+    }
+
+    .product-details {
+        flex: 1;
+    }
+
+    .product-details h1 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+    }
+
+    .text-info {
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #555;
+    }
+
+    .text-info strong {
+        color: #222;
+    }
+
+    .error-container {
+        text-align: center;
+        margin: 50px auto;
+    }
+
+    .error-container h1 {
+        color: red;
+    }
+
+    .error-container img {
+        width: 250px;
+        margin-top: 20px;
+    }
+
+
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+
+{% if error %}
+
+    <div class="error-container">
+        <h1>{{ error }}</h1>
+        <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp45_1T7gcLLrTA7QB1oaSIE1IrABTzOOU-A01mL8zrA&s=10"
+            alt="Product not found"
+        >
+    </div>
+
+{% else %}
+
+    <div class="product-container">
+
+        <div class="product-image">
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="product-details">
+
+            <h1>{{ product.name }}</h1>
+
+            <p class="text-info">
+                <strong>ID:</strong>
+                {{ product.id }}
+            </p>
+
+            <p class="text-info">
+                <strong>Price:</strong>
+                Rs. {{ product.price }}/-
+            </p>
+
+            <p class="text-info">
+                <strong>Category:</strong>
+                {{ product.category }}
+            </p>
+
+            <p class="text-info">
+                <strong>Stock:</strong>
+                {{ product.stock }}
+            </p>
+
+            <p class="text-info">
+                <strong>Rating:</strong>
+                {{ product.rating }} ⭐
+            </p>
+
+            <p class="text-info">
+                <strong>Description:</strong>
+                {{ product.description }}
+            </p>
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+{% endblock content %}

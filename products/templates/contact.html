@@ -1,14 +1,233 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
-    Contact
+    Contact Us
 {% endblock title %}
 
+{% block extra_css %}
+<style>
+    .contact-page {
+        width: 100%;
+        min-height: 85vh;
+        padding: 25px 3%;
+        box-sizing: border-box;
+        background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+    }
+
+    .contact-page,
+    .contact-page * {
+        box-sizing: border-box;
+    }
+
+    .contact-page .contact-heading {
+        text-align: center;
+        margin: 0 0 22px;
+        font-size: 36px;
+        color: #111827;
+    }
+
+    .contact-page .contact-layout {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: stretch;
+    }
+
+    .contact-page .contact-card {
+        background: rgba(255,255,255,0.75);
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        min-width: 0;
+    }
+
+    .contact-page .contact-card h2 {
+        margin: 0 0 18px;
+        font-size: 24px;
+        color: #111827;
+    }
+
+    .contact-page .contact-form-card form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .contact-page .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .contact-page .form-group label {
+        font-size: 16px;
+        color: #111827;
+    }
+
+    .contact-page .form-group input,
+    .contact-page .form-group textarea {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        background: #f8fafc;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .contact-page .form-group textarea {
+        height: 85px;
+        resize: vertical;
+    }
+
+    .contact-page .send-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #e879c7, #818cf8);
+        font-size: 17px;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .contact-page .right-column {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        min-width: 0;
+    }
+
+    .contact-page .contact-info p {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 14px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-page .contact-info .contact-icon {
+        flex-shrink: 0;
+    }
+
+    .contact-page .location iframe {
+        display: block;
+        width: 100%;
+        height: 150px;
+        border: 0;
+        border-radius: 8px;
+    }
+
+    .contact-page .map-link {
+        display: block;
+        text-align: center;
+        margin-top: 12px;
+        color: #1e40af;
+        text-decoration: none;
+    }
+
+
+</style>
+{% endblock extra_css %}
+
 {% block content %}
-    <div>
-        <h1>Contact Us</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa perspiciatis eum amet, ut quis culpa recusandae harum nobis dolores quasi vero velit animi quibusdam molestias sint laudantium laborum consequuntur voluptatem.
-        Alias necessitatibus illum ab quas, amet doloribus sunt obcaecati explicabo molestiae ea sed eum nihil ducimus ut non est illo asperiores veritatis, in fugiat eligendi omnis et? Ex, ipsa consequuntur.
-        Distinctio ad doloremque quis. Nostrum iusto temporibus maxime ea consectetur, rerum ullam et facere nihil iste excepturi distinctio velit, qui voluptatem in error id quaerat commodi. Eaque officia accusamus numquam.</p>
+
+<div class="contact-page">
+
+    <h1 class="contact-heading">Contact Us</h1>
+
+    <div class="contact-layout">
+
+        <div class="contact-card contact-form-card">
+
+            <h2>Send Us a Message</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="contact-name">Full Name</label>
+                    <input type="text" id="contact-name"
+                           name="name" placeholder="Full Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email">Email Address</label>
+                    <input type="email" id="contact-email"
+                           name="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-subject">Subject</label>
+                    <input type="text" id="contact-subject"
+                           name="subject" placeholder="Subject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message"
+                              placeholder="Message" required></textarea>
+                </div>
+
+                <button type="submit" class="send-btn">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+
+        <div class="right-column">
+
+            <div class="contact-card contact-info">
+
+                <h2>Contact Information</h2>
+
+                <p><span class="contact-icon">☎</span>
+                    +91 98765 43210 / +91 80 1234 5678</p>
+
+                <p><span class="contact-icon">✉</span>
+                    support@shopclassic.com</p>
+
+                <p><span class="contact-icon">📍</span>
+                    104, Commercial Street, Bengaluru, Karnataka 560001, India</p>
+
+                <p><span class="contact-icon">◷</span>
+                    Monday - Saturday: 9:00 AM - 7:00 PM</p>
+
+            </div>
+
+            <div class="contact-card location">
+
+                <h2>Our Location</h2>
+
+                <iframe
+                    src="https://maps.google.com/maps?q=Commercial%20Street%20Bengaluru&output=embed"
+                    loading="lazy">
+                </iframe>
+
+                <a class="map-link"
+                   href="https://www.google.com/maps/search/?api=1&query=Commercial+Street+Bengaluru"
+                   target="_blank">
+                    View on Google Maps
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
+
+</div>
+
 {% endblock content %}

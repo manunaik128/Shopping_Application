@@ -5,4 +5,5 @@ urlpatterns=[
     path('',views.home_view),
     path('about/',views.about_view),
     path('contact/',views.contact_view),
+    path('details/<int:product_id>/',views.details_view),
 ]
